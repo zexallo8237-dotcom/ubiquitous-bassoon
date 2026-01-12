@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "skyblock_recipes",
+  "version": "${version}",
+  "name": "DungeoDoge EMI Integration ",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/skyblock_recipes/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": [
+      "me.zexal.dd_recipes.client.DD_recipesDataGenerator"
+    ],
+    "client": [
+      "me.zexal.dd_recipes.client.DD_recipesClient"
+    ],
+    "main": [
+      "me.zexal.skyblock_recipes.Skyblock_recipes"
+    ],
+    "emi": [
+      "me.zexal.dd_recipes.client.DD_EmiPlugin"
+    ]
+  },
+  "mixins": [
+    "skyblock_recipes.mixins.json",
+    {
+      "config": "skyblock_recipes.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
